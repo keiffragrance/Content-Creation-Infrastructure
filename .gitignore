@@ -1,0 +1,43 @@
+# أسرار ومفاتيح: ممنوع ترفع
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+.vault/
+
+# بيئة بايثون
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# مخرجات وميديا (مش بنخزّن ميديا في Git)
+projects/
+output/
+outputs/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.m4a
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# نماذج وأوزان كبيرة
+models/
+*.gguf
+*.safetensors
+*.ckpt
+*.onnx
+
+# نظام التشغيل والمحرر
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

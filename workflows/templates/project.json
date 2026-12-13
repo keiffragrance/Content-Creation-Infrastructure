@@ -1,0 +1,20 @@
+{
+  "_readme": "ملف المشروع. المسارات كلها نسبية بالنسبة للمجلد اللي فيه الملف ده. شوف workflows/04-full-pipeline.md",
+  "project": "اسم المشروع",
+  "resolution": [1080, 1920],
+  "fps": 30,
+  "audio": "voice.wav",
+  "music": null,
+  "music_volume": 0.12,
+  "subtitles": "voice.srt",
+  "scenes": [
+    { "type": "image", "path": "images/01.jpg", "duration": 4, "zoom": true },
+    { "type": "video", "path": "clips/broll_01.mp4", "start": 1, "duration": 5 },
+    { "type": "color", "color": [10, 10, 12], "duration": 1.5 }
+  ],
+  "output": "output/final.mp4",
+  "prompts": {
+    "images": [],
+    "notes": "سجّل هنا البرومبتات اللي نجحت، عشان تعيد نفس الأسلوب بعدين"
+  }
+}

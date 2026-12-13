@@ -1,0 +1,42 @@
+# قالب GitHub Actions لرندر الفيديو على السحابة.
+#
+# ⚠️ الملف ده معطّل بقصد: امتداده .example عشان ما يشتغلش تلقائي.
+# عشان تفعّله: غيّر الاسم لـ render.yml وحطه في مجلد .github/workflows/
+#
+# تحذيرات قبل التفعيل:
+#   - المستودع العام: دقايق Actions مجانية وغير محدودة.
+#   - المستودع الخاص: ٢٠٠٠ دقيقة/شهر مجانًا وبعدها بتحاسب. راقب الاستهلاك.
+#   - ماتحطش أي مفتاح في الملف ده. الأسرار بتتحط في Settings > Secrets.
+#   - الرندر على runner عادي بياخد وقت طويل. خليه للمعاينة أو للنسخ القصيرة.
+
+name: render-video
+
+on:
+  workflow_dispatch: {}   # تشغيل يدوي بس. مفيش تشغيل تلقائي على كل push.
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: تثبيت FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: تثبيت المكتبات
+        run: pip install -r Video_Automation/requirements.txt
+
+      - name: بناء الفيديو
+        run: python Video_Automation/build_video.py workflows/templates/project.json --preview
+
+      - name: رفع المخرج
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: output/
+          retention-days: 3
